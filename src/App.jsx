@@ -1,55 +1,13 @@
 
-
-import { useRef } from "react";
+  import { useRef } from "react";
 import emailjs from "@emailjs/browser";
+
 export default function IndustrialContractingPortal() {
 
-
-  const projects = [
-    {
-      title: 'Fabrication of Technological Structure',
-      client: 'VRINDA ENGINEERS',
-      WorkOrder_Value: '₹3,79,20,109',
-      quantity: 'Heavy Structural Fabrication',
-      location: 'JSW Vijayanagar',
-      description:
-        'Fabrication of technological structure of 100,000 Cu M capacity LD gas holder.',
-    },
-    {
-      title: 'Erection of Technological Structure',
-      client: 'VRINDA ENGINEERS',
-      WorkOrder_Value: '₹2,22,39,015',
-      quantity: 'Industrial Structure Erection',
-      location: 'JSW Vijayanagar',
-      description:
-        'Erection of technological structure of 100,000 Cu M capacity LD gas holder.',
-    },
-    {
-      title: 'Erection, Testing & Commissioning',
-      client: 'MICCO',
-      WorkOrder_Value: '₹1,53,56,573',
-      quantity: '50,000 Cu.M Gas Holder',
-      location: 'AMNS Hazira',
-      description:
-        'Erection, testing and commissioning of 50,000 Cu.M capacity CO gas holder.',
-    },
-    {
-      title: 'Conveyor Installation & Commissioning',
-      client: 'MICCO',
-      WorkOrder_Value: '₹22,05,070',
-      quantity: '15 Conveyors',
-      location: 'Industrial Site',
-      description:
-        'Installation, erection and commissioning of industrial conveyor systems.',
-    },
-  ];
-
-  const form = useRef();
-
   const sendEmail = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    emailjs
+  emailjs
     .sendForm(
       "service_b6hyxkm",
       "template_kh3l25o",
@@ -67,19 +25,77 @@ export default function IndustrialContractingPortal() {
       }
     );
 };
+  const form = useRef();
 
-  const services = [
-    'Industrial Construction',
-    'Structural Fabrication',
-    'Piping & Erection',
-    'Plant Maintenance',
-    'Mechanical Work',
-    'Equipment Installation',
-    'Shutdown Support',
-    'Safety & Gate Pass Assistance',
+  const galleryImages = [
+    "/images/2.jpeg",
+    "/images/gasholder1.jpeg",
+    "/images/3.jpeg",
+    "/images/4.jpeg",
+    "/images/5.jpeg",
+    "/images/6.jpeg",
+    "/images/7.jpeg",
+    "/images/8.jpeg",
+    "/images/9.jpeg",
+    "/images/10.jpeg",
+    "/images/11.jpeg",
+    "/images/12.jpeg",
   ];
 
+  const projects = [
+    {
+      title: "Fabrication of Technological Structure",
+      client: "VRINDA ENGINEERS",
+      WorkOrder_Value: "₹3,79,20,109",
+      quantity: "Heavy Structural Fabrication",
+      location: "JSW Vijayanagar",
+      description:
+        "Fabrication of technological structure of 100,000 Cu M capacity LD gas holder.",
+    },
+    {
+      title: "Erection of Technological Structure",
+      client: "VRINDA ENGINEERS",
+      WorkOrder_Value: "₹2,22,39,015",
+      quantity: "Industrial Structure Erection",
+      location: "JSW Vijayanagar",
+      description:
+        "Erection of technological structure of 100,000 Cu M capacity LD gas holder.",
+    },
+    {
+      title: "Erection, Testing & Commissioning",
+      client: "MICCO",
+      WorkOrder_Value: "₹1,53,56,573",
+      quantity: "50,000 Cu.M Gas Holder",
+      location: "AMNS Hazira",
+      description:
+        "Erection, testing and commissioning of 50,000 Cu.M capacity CO gas holder.",
+    },
+    {
+      title: "Conveyor Installation & Commissioning",
+      client: "MICCO",
+      WorkOrder_Value: "₹22,05,070",
+      quantity: "15 Conveyors",
+      location: "Industrial Site",
+      description:
+        "Installation, erection and commissioning of industrial conveyor systems.",
+    },
+  ];
+
+  const services = [
+    "Industrial Construction",
+    "Structural Fabrication",
+    "Piping & Erection",
+    "Plant Maintenance",
+    "Mechanical Work",
+    "Equipment Installation",
+    "Shutdown Support",
+    "Safety & Gate Pass Assistance",
+  ];
+
+
   return (
+
+    
     <div className="min-h-screen bg-gray-100 text-gray-800">
 
       {/* HERO SECTION */}
@@ -270,6 +286,33 @@ export default function IndustrialContractingPortal() {
       </section>
 
       {/* CLIENTS */}
+      {/* GALLERY */}
+      <section className="py-20 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+
+          <h2 className="text-4xl font-bold text-center mb-12">
+            Project Gallery
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-6">
+
+            {galleryImages.map((image, index) => (
+              <div
+                key={index}
+                className="overflow-hidden rounded-3xl shadow-lg hover:scale-105 transition duration-300"
+              >
+                <img
+                  src={image}
+                  alt={`Project ${index + 1}`}
+                  className="w-full h-72 object-cover"
+                />
+              </div>
+            ))}
+
+          </div>
+
+        </div>
+      </section>
       <section className="py-20 px-6 bg-slate-900 text-white">
 
         <div className="max-w-6xl mx-auto text-center">
